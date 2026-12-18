@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforma — SLIDE</title>
+  <meta name="description" content="Platforma nauki PowerPointa od zera do poziomu ninja: interfejs, slajdy, typografia, kształty, wzorce, wykresy, media, animacje, pokaz na żywo, współpraca i automatyzacja. Ćwiczenia wykonujesz w prawdziwym PowerPointie, a kompendium i ściągawka są zawsze pod ręką.">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Crect x='11' y='17' width='42' height='30' rx='4' fill='%23c43e1c'/%3E%3Crect x='11' y='17' width='42' height='30' rx='4' fill='none' stroke='%237f1d1d' stroke-width='2'/%3E%3Crect x='17' y='24' width='17' height='4' rx='2' fill='%23fde8dc'/%3E%3Crect x='17' y='32' width='30' height='3' rx='1.5' fill='%23f6b26b'/%3E%3Crect x='17' y='38' width='23' height='3' rx='1.5' fill='%23f6b26b'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <aside class="sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark logo-mark--slide" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>SLIDE<small data-pl="akademia PowerPoint" data-en="PowerPoint academy">akademia PowerPoint</small></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Nawigacja platformy">
+        <a class="side-link" href="#/dashboard" data-section="dashboard">
+          <span data-icon="home"></span> <span data-pl="Panel nauki" data-en="Dashboard">Panel nauki</span>
+        </a>
+        <a class="side-link" href="#/courses" data-section="courses">
+          <span data-icon="book"></span> <span data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</span>
+          <span class="count">10</span>
+        </a>
+        <a class="side-link" href="#/reference" data-section="reference">
+          <span data-icon="code"></span> <span data-pl="Kompendium" data-en="Reference">Kompendium</span>
+        </a>
+        <a class="side-link" href="#/cheatsheet" data-section="cheatsheet">
+          <span data-icon="list"></span> <span data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</span>
+        </a>
+        <a class="side-link" href="#/badges" data-section="badges">
+          <span data-icon="award"></span> <span data-pl="Odznaki" data-en="Badges">Odznaki</span>
+        </a>
+
+        <div class="side-label" data-pl="Ścieżki" data-en="Paths">Ścieżki</div>
+        <a class="side-path" href="#/path/core">
+          <span class="pip pip--warm" aria-hidden="true"></span> <span data-pl="PowerPoint — od podstaw" data-en="PowerPoint — foundations">PowerPoint — od podstaw</span>
+        </a>
+        <a class="side-path" href="#/path/ninja">
+          <span class="pip pip--red" aria-hidden="true"></span> <span data-pl="PowerPoint — poziom ninja" data-en="PowerPoint — ninja level">PowerPoint — poziom ninja</span>
+        </a>
+      </nav>
+
+      <div class="side-profile" id="sideProfile"></div>
+
+      <div class="sidebar-foot">
+        <span>SLIDE v1.0</span>
+        <a href="index.html" data-pl="Strona główna" data-en="Home">Strona główna</a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="crumbs" id="crumbs"></div>
+
+        <div class="top-actions">
+          <div class="lang-switch" role="group" aria-label="Język / Language">
+            <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+            <button type="button" data-action="set-lang" data-lang="en">EN</button>
+          </div>
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K">
+            <span data-icon="search"></span>
+            <span data-pl="Szukaj…" data-en="Search…">Szukaj…</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <span class="xp-pill" id="xpPill"></span>
+        </div>
+      </header>
+
+      <main class="view" id="view"></main>
+    </div>
+
+    <div class="app-overlay" aria-hidden="true"></div>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy">
+      <div class="palette-box">
+        <div class="palette-input-wrap">
+          <span data-icon="search"></span>
+          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, narzędzia…" data-pl-ph="Szukaj kursu, lekcji, narzędzia…" data-en-ph="Search courses, lessons, tools…" autocomplete="off" spellcheck="false" aria-label="Szukaj">
+          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę">esc</button>
+        </div>
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;color:#6b6257;font-family:system-ui,sans-serif">
+      Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji, kompendium i zapisu postępów.
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-typografia.js"></script>
+  <script src="assets/js/courses-03-obiekty.js"></script>
+  <script src="assets/js/courses-04-mistrz.js"></script>
+  <script src="assets/js/courses-05-dane.js"></script>
+  <script src="assets/js/courses-06-media.js"></script>
+  <script src="assets/js/courses-07-animacje.js"></script>
+  <script src="assets/js/courses-08-pokaz.js"></script>
+  <script src="assets/js/courses-09-wspolpraca.js"></script>
+  <script src="assets/js/courses-10-automatyzacja.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/platform.js"></script>
+</body>
+</html>
